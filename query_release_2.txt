@@ -1,1 +1,77 @@
 Part 1 Release 2
+
+---release 2---
+
+
+
+--no 1--
+SELECT m.id AS "IdMenu", m.name AS "NamaMenu", m."CategoryId", m.stock, m.price, m."createdAt",  c.name
+FROM "Menus" m
+INNER JOIN "Categories" c
+ON c.id = m."CategoryId";
+
+
+--no 2--
+
+SELECT m.id AS "IdMenu", m.name AS "NamaMenu", m."CategoryId", m.stock, m.price, m."createdAt",  c.name
+FROM "Menus" m
+INNER JOIN "Categories" c
+ON c.id = m."CategoryId"
+WHERE m."CategoryId" = 4; --c.name = "snack"; juga bisa
+
+SELECT * 
+FROM "Categories"c
+FULL OUTER JOIN "Menus"m
+ON c.id = m."CategoryId";
+
+
+--no 3--
+SELECT * 
+FROM "Categories"c
+INNER JOIN "Menus" m
+ON c.id = m."CategoryId"
+WHERE c.name = 'Burger' AND m.stock =(
+	SELECT max (m2.stock)
+	FROM "Categories"c2
+	INNER join "Menus" m2
+	ON c2.id = m2."CategoryId"
+	WHERE  c2.name = 'Burger'
+	);
+
+--no 4--
+SELECT *
+from "Categories"c
+INNER JOIN "Menus"m
+ON c.id = m."CategoryId"
+WHERE m.price = (SELECT max(price)
+	FROM "Categories" c2
+	INNER JOIN "Menus" m2
+	ON c2.id = m2."CategoryId"
+	);
+
+-- no 5--
+
+SELECT  c.name, AVG(m.price)
+FROM "Menus"m
+INNER JOIN "Categories"c
+ON c.id = m."CategoryId" 
+WHERE c.name = 'Ayam'
+GROUP BY c.name;
+
+-- no 6 --
+
+SELECT c.name, SUM(m.stock)
+FROM "Menus"m
+INNER JOIN "Categories"c
+ON c.id = m."CategoryId"
+WHERE c.name = 'Drink'
+GROUP BY c.name;
+
+--no 7--
+
+SELECT c.name , date_part('month', m."createdAt")
+FROM "Menus"m
+INNER JOIN "Categories"c
+ON c.id = m."CategoryId"
+WHERE c.name = 'Burger' AND date_part('month',m."createdAt")=8
+GROUP BY c.name, m."createdAt";
