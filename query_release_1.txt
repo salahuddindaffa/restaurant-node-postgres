@@ -1,1 +1,93 @@
 Part 1 Release 1
+REATE DATABASE "RestaurantDB";
+
+CREATE TABLE IF NOT EXISTS "Categories"(
+id SERIAL PRIMARY KEY,
+name varchar NOT NULL 
+);
+
+CREATE TABLE IF NOT EXISTS "Menus"(
+id SERIAL PRIMARY KEY,
+name VARCHAR NOT NULL,
+"CategoryId" int ,
+stock INT NOT NULL,
+price INT NOT NULL,
+"createdAt" DATE NOT NULL,
+CONSTRAINT fk_CategoryId
+FOREIGN KEY ("CategoryId")
+REFERENCES "Categories"("id")
+ON DELETE CASCADE 
+ON UPDATE CASCADE 
+);
+
+
+
+--INSERT MANUAL ---
+INSERT INTO "Categories" (name)
+VALUES ('Burger');
+
+INSERT INTO "Categories" (id,name)
+VALUES (2,'Ayam');
+
+INSERT INTO "Categories" (id,name)
+VALUES (DEFAULT , 'Drink');
+
+INSERT INTO "Categories" (name)
+VALUES ('Snack');
+
+INSERT INTO "Categories" (name)
+VALUES ('Paket family');
+
+INSERT INTO "Categories" (name)
+VALUES ('paket hemat');
+
+--SELECT--
+SELECT * FROM "Categories" 
+
+--UPDATE--
+UPDATE "Menus"
+SET name = 'paket mahal'
+WHERE id = 6;
+
+
+--DELETE--
+DELETE FROM "Categories"
+WHERE   "name" = 'paket hemat';
+
+
+-- insert banyak---
+INSERT INTO "Menus"
+(name, "CategoryId", stock, price, "createdAt")
+VALUES
+('Big Burger', 1, 55, 36000, '2021-03-03'),
+('Cheeseburger Deluxe', 1, 45, 27500, '2021-08-03'),
+('Cheeseburger', 1, 40, 28500, '2021-08-03'),
+('Beef Burger', 1, 50, 23000, '2021-03-03'),
+('Ayam Goreng', 2, 50, 19000, '2021-03-03'),
+('Paket 2 Ayam', 2, 35, 36000, '2021-03-03'),
+('Iced Lychee Tea', 3, 30, 29500, '2021-03-03'),
+('Hot Coffee', 3, 20, 11000, '2021-06-03'),
+('Coca-Cola', 3, 30, 13000, '2021-06-03'),
+('Sweet Corn', 4, 20, 11000, '2021-03-03'),
+('French Fries', 4, 45, 23000, '2021-03-03'),
+('Apple Pie', 4, 30, 11000, '2021-03-03'),
+('Family Bertiga Ayam', 5, 40, 53000, '2021-03-03'),
+('Family Weekend Berempat Ayam', 5, 55, 144000, '2021-07-03'),
+('Fish Filet Burger', 1, 25, 27500, '2021-07-03'),
+('Spicy Burger', 1, 45, 36000, '2021-07-03'),
+('Chicken Burger Deluxe', 1, 35, 23000, '2021-07-03'),
+('Milo', 3, 25, 13000, '2021-03-03'),
+('Fanta', 3, 25, 13000, '2021-03-03'),
+('Nugget', 4, 40, 21000, '2021-03-03'),
+('Chicken Bites', 4, 50, 21000, '2021-03-03'),
+('Chicken Fingers', 4, 40, 11000, '2021-03-03'),
+('Triple Burger With Cheese', 1, 50, 37000, '2021-03-03');
+
+
+
+--HAPUS TABLE==
+
+DROP TABLE IF EXISTS "Menus";
+
+
+
