@@ -1,7 +1,25 @@
-[![Open in Visual Studio Code](https://classroom.github.com/assets/open-in-vscode-2e0aaae1b6195c2367325f4f02e2d04e9abb55f0b24a779b69b11b9e10269abc.svg)](https://classroom.github.com/online_ide?assignment_repo_id=24097349&assignment_repo_type=AssignmentRepo)
-# Restaurant
+# Restaurant (Node.js + PostgreSQL)
 
-Biasakan commit setiap release dan push pada jam 12 siang, jam 6 sore dan sebelum tidur.
+Aplikasi CLI untuk menjalankan query SQL pada database restoran menggunakan driver `pg`.
 
-Challenge ini di nilai 💯.
-Untuk melihat deadline silahkan cek spreadsheet standup.
+## Tech Stack
+- Node.js
+- PostgreSQL
+- pg (node-postgres)
+
+## Cara Menjalankan
+```bash
+npm install
+```
+
+1. Buat database `RestaurantDB` di PostgreSQL.
+2. Sesuaikan kredensial di `db/config.js`.
+3. Jalankan setup & seed:
+```bash
+node db/setup.js
+node db/seed.js
+```
+4. Jalankan query:
+```bash
+node app.js query-1   # query-1 s.d. query-5
+```
